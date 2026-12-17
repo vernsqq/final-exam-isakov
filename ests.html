@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Self-tests</title></head>
+<body><h1>Self-tests</h1><ul id="out"></ul>
+<script src="logic.js"></script>
+<script>
+const out = document.getElementById("out");
+function test(name, fn) {
+  const li = document.createElement("li");
+  try { fn(); li.textContent = "PASS: " + name; }
+  catch (e) { li.textContent = "FAIL: " + name + " - " + e.message; }
+  out.appendChild(li);
+}
+const eq = (a, b) => { if (a !== b) throw new Error(a + " != " + b); };
+const throws = f => { try { f(); } catch { return; } throw new Error("no error"); };
+
+test("deposit adds money", () => { const a = new Account("A"); eq(a.deposit(50), 50); });
+test("checking can go to -100", () => { const a = new Account("A"); eq(a.withdraw(100), -100); });
+test("checking cannot go below -100", () => { throws(() => new Account("A").withdraw(101)); });
+test("savings withdraw charges fee 1", () => { const s = new SavingsAccount("A", 100); eq(s.withdraw(10), 89); });
+test("savings interest 5%", () => { const s = new SavingsAccount("A", 100); eq(s.addInterest(), 105); });
+</script></body></html>
