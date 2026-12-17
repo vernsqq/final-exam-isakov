@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Bank – School Coins</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Mini Bank <span>School coins</span></h1></header>
+  <main>
+    <div id="status" role="status"></div>
+
+    <section class="card">
+      <h2>New account</h2>
+      <label for="owner">Owner name</label>
+      <input id="owner" type="text" maxlength="40">
+      <label for="type">Account type</label>
+      <select id="type">
+        <option value="checking">Checking</option>
+        <option value="savings">Savings</option>
+      </select>
+      <button id="createBtn">Create account</button>
+    </section>
+
+    <section class="card">
+      <h2>Accounts</h2>
+      <ul id="accounts"></ul>
+    </section>
+
+    <section class="card" id="operations" hidden>
+      <h2 id="selTitle"></h2>
+      <p>Balance: <strong id="selBalance"></strong> coins</p>
+      <label for="amount">Amount</label>
+      <input id="amount" type="number" min="0" step="1">
+      <div class="row">
+        <button id="depositBtn">Deposit</button>
+        <button id="withdrawBtn">Withdraw</button>
+        <button id="interestBtn" hidden>Add interest</button>
+      </div>
+      <h3>History</h3>
+      <table>
+        <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Balance after</th></tr></thead>
+        <tbody id="history"></tbody>
+      </table>
+    </section>
+  </main>
+  <footer>© 2026 Imanbek Isakov – Final Exam</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
