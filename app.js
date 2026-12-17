@@ -1,6 +1,6 @@
 // Paste your values from Supabase (Project Settings -> API). Only the anon key!
-const SUPABASE_URL = "YOUR_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
+const SUPABASE_URL = "https://ngrafzyqgxowvzzdkkwy.supabase.co"
+const SUPABASE_ANON_KEY ="sb_publishable_...твой ключ целиком..."
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const $ = id => document.getElementById(id);
